@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nusa Penida Dive Center - Persetujuan &amp; Data Peserta</title>
+<meta name="description" content="Baca syarat &amp; ketentuan, lalu isi data peserta kegiatan diving Anda. / Read the terms and fill in your participant details.">
+<meta name="robots" content="noindex,nofollow">
+
+<!-- Pratinjau link (WhatsApp, Telegram, Facebook, dll.) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nusa Penida Dive Center">
+<meta property="og:title" content="Nusa Penida Dive Center - Persetujuan &amp; Data Peserta">
+<meta property="og:description" content="Baca syarat &amp; ketentuan, lalu isi data peserta kegiatan diving Anda. / Read the terms and fill in your participant details.">
+<meta property="og:image" content="https://agungswn.github.io/npdc-form/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#fff;
+ background:linear-gradient(160deg,#07202F 0%,#0b2e45 55%,#0e7490 100%);text-align:center}
+.box{max-width:360px}
+.logo{width:96px;height:96px;margin:0 auto 14px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.35))}
+h1{font-size:20px;margin:0 0 4px;line-height:1.3}
+p{margin:0 0 6px;opacity:.85;font-size:14px}
+.bar{height:4px;width:120px;border-radius:2px;background:#FFC93C;margin:16px auto}
+.sp{width:34px;height:34px;border:4px solid rgba(255,255,255,.25);border-top-color:#FFC93C;border-radius:50%;margin:18px auto 8px;animation:s 0.9s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+a{color:#FFC93C;font-weight:700}
+.hide{display:none}
+</style></head>
+<body>
+<div class="box">
+ <svg class="logo" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="gBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10425F"/><stop offset="1" stop-color="#07202F"/></linearGradient><linearGradient id="gTank" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#63CCFF"/><stop offset=".55" stop-color="#1E9BFF"/><stop offset="1" stop-color="#0B73E0"/></linearGradient>
+<clipPath id="cTank"><path d="M186 250a70 70 0 0 1 140 0V398a34 34 0 0 1-34 34H220a34 34 0 0 1-34-34Z"/></clipPath></defs><rect width="512" height="512" rx="112" fill="url(#gBg)"/><g transform="translate(256 256) scale(1.12) translate(-256 -259)">
+<g fill="none" stroke="#9BDDFF" stroke-width="7" opacity=".95"><circle cx="372" cy="178" r="13"/><circle cx="398" cy="130" r="8"/><circle cx="358" cy="98" r="6"/></g>
+<path d="M186 250a70 70 0 0 1 140 0V398a34 34 0 0 1-34 34H220a34 34 0 0 1-34-34Z" fill="url(#gTank)"/>
+<g clip-path="url(#cTank)"><rect x="186" y="300" width="140" height="16" fill="#fff" opacity=".92"/><rect x="186" y="334" width="140" height="7" fill="#fff" opacity=".7"/><rect x="204" y="200" width="16" height="220" rx="8" fill="#fff" opacity=".32"/></g>
+<rect x="238" y="168" width="36" height="30" rx="6" fill="#0A5FB8"/>
+<rect x="224" y="126" width="64" height="48" rx="10" fill="#E3EDF6"/>
+<rect x="224" y="150" width="64" height="8" fill="#B9CADA"/>
+<rect x="246" y="98" width="20" height="32" rx="5" fill="#C9D8E6"/>
+<rect x="210" y="86" width="92" height="16" rx="8" fill="#FFC93C"/>
+<rect x="288" y="136" width="30" height="18" rx="5" fill="#C9D8E6"/>
+</g></svg>
+ <h1>Nusa Penida Dive Center</h1>
+ <div class="bar"></div>
+ <p><b>Persetujuan &amp; Data Peserta</b></p>
+ <p>Participant Agreement &amp; Details</p>
+ <div id="ld"><div class="sp"></div><p>Membuka formulir... / Opening form...</p><p><a id="lnk" href="#">Klik di sini jika tidak terbuka / Tap here if it does not open</a></p></div>
+ <p id="er" class="hide"></p>
+</div>
+<script>
+/* ===== PENGATURAN: isi sekali ===== */
+// Alamat web app Apps Script Anda (yang berakhiran /exec), sama dengan yang dipakai membuka aplikasi akuntansi.
+var APP_URL = 'PASTE_ALAMAT_WEB_APP_DI_SINI';
+/* ================================== */
+(function(){
+  function q(n){var m=new RegExp('[?&]'+n+'=([^&#]*)').exec(location.search);return m?decodeURIComponent(m[1]):'';}
+  var f=q('f');
+  var er=document.getElementById('er');
+  function galat(t){document.getElementById('ld').className='hide';er.className='';er.textContent=t;}
+  if(!/^[a-f0-9]{32}$/.test(f)){galat('Link tidak valid. / Invalid link.');return;}
+  if(APP_URL.indexOf('https://script.google.com/')!==0){galat('Halaman ini belum diatur (APP_URL). / This page is not configured yet.');return;}
+  var go=APP_URL+(APP_URL.indexOf('?')>=0?'&':'?')+'f='+f;
+  document.getElementById('lnk').href=go;
+  setTimeout(function(){location.replace(go);},400);
+})();
+</script>
+<noscript><p style="text-align:center;margin-top:20px">Aktifkan JavaScript untuk membuka formulir. / Please enable JavaScript.</p></noscript>
+</body></html>
