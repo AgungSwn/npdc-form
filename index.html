@@ -60,6 +60,8 @@ var APP_URL = 'https://script.google.com/macros/s/AKfycbxAx53J3J8X4qf50BR1uAnAjL
   function q(n){var m=new RegExp('[?&]'+n+'=([^&#]*)').exec(location.search);return m?decodeURIComponent(m[1]):'';}
   var f=q('f');
   var er=document.getElementById('er');
+  var bk=q('b');
+  if(!f&&/^[a-f0-9]{32}$/.test(bk)){location.replace('booking.html?b='+bk);return;}
   function galat(t){document.getElementById('ld').className='hide';er.className='';er.textContent=t;}
   if(!/^[a-f0-9]{32}$/.test(f)){galat('Link tidak valid. / Invalid link.');return;}
   if(APP_URL.indexOf('https://script.google.com/')!==0){galat('Halaman ini belum diatur (APP_URL). / This page is not configured yet.');return;}
